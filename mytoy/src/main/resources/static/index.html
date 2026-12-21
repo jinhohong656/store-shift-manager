@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>의류 매장 스케줄 관리</title>
+    <style>
+        :root { --bg:#f6f7f9; --card:#fff; --text:#1d2129; --sub:#6b7280; --line:#e5e7eb; --accent:#2f5bea; --accent-soft:#e8eefd; }
+        @media (prefers-color-scheme: dark) {
+            :root { --bg:#14161a; --card:#1d2026; --text:#eceff4; --sub:#9aa3b2; --line:#2c313a; --accent:#6c8cff; --accent-soft:#242c47; }
+        }
+        * { box-sizing: border-box; }
+        body { margin:0; background:var(--bg); color:var(--text); line-height:1.5;
+            font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+        .wrap { max-width:440px; margin:0 auto; padding:32px 16px 48px; }
+        h1 { font-size:22px; margin:0 0 4px; }
+        .desc { margin:0 0 24px; color:var(--sub); font-size:14px; }
+        h2 { font-size:13px; font-weight:600; color:var(--sub); margin:24px 0 8px; }
+        .menu { display:block; background:var(--card); border:1px solid var(--line); border-radius:16px;
+            padding:16px 20px; margin-bottom:10px; color:var(--text); text-decoration:none; }
+        a.menu:hover { border-color:var(--accent); }
+        a.menu:focus-visible { outline:2px solid var(--accent); }
+        .menu strong { display:block; font-size:16px; }
+        .menu span { font-size:13px; color:var(--sub); }
+        .menu.soon { opacity:.55; cursor:default; }
+        .tag { float:right; font-size:12px; padding:2px 8px; border-radius:999px;
+            background:var(--accent-soft); color:var(--accent); }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>의류 매장 스케줄 관리</h1>
+    <p class="desc">사용할 기능을 고르세요.</p>
+
+    <h2>직원 (employee)</h2>
+    <!-- href를 실제 직원 추가 파일 이름에 맞추세요 -->
+    <a class="menu" href="/employee.html">
+        <strong>직원 추가</strong>
+        <span>이름, 직급을 등록하고 목록을 봐요.</span>
+    </a>
+    <div class="menu soon">
+        <em class="tag">준비 중</em>
+        <strong>직원 이력</strong>
+        <span>직급·계약 시간 변경, 퇴사 기록 (employee_history)</span>
+    </div>
+
+    <h2>근무 (shift)</h2>
+    <div class="menu soon">
+        <em class="tag">준비 중</em>
+        <strong>근무 등록</strong>
+        <span>직원, 구역, 근무·휴게 시간을 넣어요.</span>
+    </div>
+    <div class="menu soon">
+        <em class="tag">준비 중</em>
+        <strong>이번 주 근무 시간</strong>
+        <span>직원별 합계와 연장 시간을 봐요.</span>
+    </div>
+
+    <h2>구역 (zone)</h2>
+    <div class="menu soon">
+        <em class="tag">준비 중</em>
+        <strong>구역 관리</strong>
+        <span>계산대, 피팅룸 같은 구역을 추가해요.</span>
+    </div>
+</div>
+</body>
+</html>

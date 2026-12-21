@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mytoy.mytoy.mapper.EmployeeMapper">
+
+
+    <select id="findAll" resultType="com.mytoy.mytoy.dto.Employee">
+        SELECT
+            id,
+            name,
+            job_title_id,
+            job_part
+        FROM
+            employee
+    </select>
+
+
+<!--    <insert id="insert" useGeneratedKeys="true" keyProperty="id">-->
+<!--        INSERT INTO-->
+<!--            employee (name)-->
+<!--        VALUES-->
+<!--            (#{name})-->
+<!--    </insert>-->
+
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO employee (
+            name,
+            job_id,
+            team_id,
+            overtime_allowed,
+            weekly_hours,
+            hire_date,
+            phone
+        ) VALUES (
+                     #{name},
+                     #{jobId},
+                     #{teamId},
+                     #{overtimeAllowed},
+                     #{weeklyHours},
+                     #{hireDate},
+                     #{phone}
+                 )
+    </insert>
+
+
+    <insert id="insertWithRank" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO
+            employee
+            (name, job_title)
+        VALUES
+            (#{name}, #{jobTitle})
+    </insert>
+
+
+</mapper>

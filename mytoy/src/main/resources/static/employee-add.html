@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>직원 추가</title>
+    <style>
+        :root { --bg:#f6f7f9; --card:#fff; --text:#1d2129; --sub:#6b7280; --line:#e5e7eb; --accent:#2f5bea; --accent-soft:#e8eefd; }
+        @media (prefers-color-scheme: dark) {
+            :root { --bg:#14161a; --card:#1d2026; --text:#eceff4; --sub:#9aa3b2; --line:#2c313a; --accent:#6c8cff; --accent-soft:#242c47; }
+        }
+        * { box-sizing: border-box; }
+        body { margin:0; background:var(--bg); color:var(--text); line-height:1.5;
+            font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+        .wrap { max-width:440px; margin:0 auto; padding:32px 16px 48px; }
+        .back { display:inline-block; margin-bottom:16px; color:var(--accent); text-decoration:none; font-size:14px; }
+        h1 { font-size:22px; margin:0 0 4px; }
+        .desc { margin:0 0 24px; color:var(--sub); font-size:14px; }
+        .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:16px; }
+        .lbl { display:block; font-size:13px; font-weight:600; margin-bottom:8px; }
+        .hint { font-size:12px; color:var(--sub); margin:-4px 0 10px; }
+        input[type=text] { width:100%; padding:12px 14px; font-size:16px; margin-bottom:20px;
+            border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--text); }
+        input[type=text]:focus { outline:2px solid var(--accent); border-color:transparent; }
+        .pills { position:relative; display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+        .pills input { position:absolute; opacity:0; pointer-events:none; }
+        .pills label { padding:9px 14px; border:1px solid var(--line); border-radius:999px; font-size:14px; cursor:pointer; background:var(--bg); }
+        .pills input:checked + label { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:600; }
+        .pills input:focus-visible + label { outline:2px solid var(--accent); }
+        button { width:100%; padding:13px; font-size:16px; font-weight:600; border:0; border-radius:10px; background:var(--accent); color:#fff; cursor:pointer; }
+        button:disabled { opacity:.6; }
+        #msg { min-height:20px; margin-top:12px; font-size:13px; color:var(--sub); text-align:center; }
+        h2 { font-size:15px; margin:0 0 12px; }
+        ul { list-style:none; margin:0; padding:0; }
+        li { padding:10px 0; border-top:1px solid var(--line); font-size:15px; }
+        li:first-child { border-top:0; }
+        li.empty { color:var(--sub); font-size:14px; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <a class="back" href="/">← 메인으로</a>
+    <h1>직원 추가</h1>
+    <p class="desc">이름과 직급을 고르고 저장하면 바로 목록에 나와요.</p>
+
+    <form id="f" class="card">
+        <label class="lbl" for="name">이름</label>
+        <input type="text" id="name" name="name" placeholder="예: 홍길동" maxlength="50" required autocomplete="off">
+
+        <span class="lbl">직급</span>
+        <div class="hint">낮은 직급부터 높은 직급 순서예요.</div>
+        <div class="pills">
+            <input type="radio" id="j1" name="jobTitle" value="0" checked>
+            <label for="j1">단기 파트타이머</label>
+            <input type="radio" id="j2" name="jobTitle" value="1">
+            <label for="j2">파트타이머</label>
+            <input type="radio" id="j3" name="jobTitle" value="2">
+            <label for="j3">정직원</label>
+            <input type="radio" id="j4" name="jobTitle" value="3">
+            <label for="j4">VC 슈퍼바이저</label>
+            <input type="radio" id="j5" name="jobTitle" value="4">
+            <label for="j5">VCM</label>
+            <input type="radio" id="j6" name="jobTitle" value="5">
+            <label for="j6">섹션 매니저</label>
+            <input type="radio" id="j7" name="jobTitle" value="6">
+            <label for="j7">스토어 매니저</label>
+        </div>
+
+        <button type="submit">저장</button>
+        <div id="msg"></div>
+    </form>
+
+    <div class="card">
+        <h2>등록된 직원</h2>
+        <ul id="list"></ul>
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('f');
+    const list = document.getElementById('list');
+    const msg = document.getElementById('msg');
+    const btn = form.querySelector('button');
+
+    async function load() {
+        try {
+            const res = await fetch('/get-employees');
+            const names = await res.json();
+            list.replaceChildren();
+            if (!names.length) {
+                const li = document.createElement('li');
+                li.className = 'empty';
+                li.textContent = '아직 등록된 직원이 없어요.';
+                list.append(li);
+                return;
+            }
+            names.forEach(n => {
+                const li = document.createElement('li');
+                li.textContent = n;
+                list.append(li);
+            });
+        } catch (e) {
+            msg.textContent = '목록을 불러오지 못했어요.';
+        }
+    }
+
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+        btn.disabled = true;
+        msg.textContent = '';
+        try {
+            const res = await fetch('/employees', {
+                method: 'POST',
+                body: new URLSearchParams(new FormData(form))
+            });
+            if (!res.ok) throw new Error(res.status);
+            msg.textContent = '저장했어요.';
+            form.reset();
+            await load();
+            document.getElementById('name').focus();
+        } catch (err) {
+            msg.textContent = '저장하지 못했어요. IntelliJ 콘솔의 에러를 확인하세요.';
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    load();
+</script>
+</body>
+</html>
