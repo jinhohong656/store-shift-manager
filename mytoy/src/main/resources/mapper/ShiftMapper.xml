@@ -21,5 +21,20 @@
         )
     </insert>
 
+    <select id="sumMinutes" resultType="int">
+        SELECT COALESCE(SUM(
+        TIMESTAMPDIFF(MINUTE,
+        COALESCE(actual_start_at, start_at),
+        COALESCE(actual_end_at, end_at))
+        - COALESCE(TIMESTAMPDIFF(MINUTE,
+        COALESCE(actual_break_start_at, break_start_at),
+        COALESCE(actual_break_end_at, break_end_at)), 0)
+        ), 0)
+        FROM shift
+        WHERE employee_id = #{employeeId}
+        AND start_at &gt;= #{from}
+        AND start_at &lt; #{to}
+    </select>
+
 
 </mapper>

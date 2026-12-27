@@ -25,7 +25,8 @@
 
 
         <insert id="insertEmployee" useGeneratedKeys="true" keyProperty="id">
-            INSERT INTO employee (
+            INSERT INTO
+                employee (
                 name,
                 job_id,
                 team_id,
@@ -52,6 +53,20 @@
         VALUES
             (#{name}, #{jobTitle})
     </insert>-->
+
+    <select id="findByIdForUpdate" resultType="com.mytoy.mytoy.dto.Employee">
+        SELECT
+            id,
+            name,
+            overtime_allowed,
+            weekly_hours,
+            status
+        FROM
+            employee
+        WHERE
+            id = #{id}
+        FOR UPDATE
+    </select>
 
 
 </mapper>
