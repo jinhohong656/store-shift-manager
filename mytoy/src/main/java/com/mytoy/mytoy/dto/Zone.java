@@ -1,6 +1,6 @@
 package com.mytoy.mytoy.dto;
 
-public class zone {
+public class Zone {
 
     private Long id;        //일하는 구역 고유 id
     private String name;    //일하는 곳 이름

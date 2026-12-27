@@ -30,12 +30,8 @@ public class EmployeeService {
 //        return employee;
 //    }
 
-    public Employee addEmployee(String name, String jobTitleId, String jobPartId) {
-        Employee employee = new Employee();
-        employee.setName(name);
-        employee.setJobTitleId(jobTitleId);
-        employee.setJobPartId(jobPartId);
-        employeeMapper.insertWithRank(employee);
+    public Employee addEmployee(Employee employee) {
+        employeeMapper.insertEmployee(employee);
         return employee;
     }
 }

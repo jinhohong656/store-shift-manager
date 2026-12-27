@@ -2,7 +2,7 @@ package com.mytoy.mytoy.dto;
 
 import java.time.LocalDateTime;
 
-public class shift {
+public class Shift {
 
 
     private Long id;                     // 근무 번호
@@ -12,6 +12,10 @@ public class shift {
     private LocalDateTime endAt;         // 근무 종료
     private LocalDateTime breakStartAt;  // 휴게 시작
     private LocalDateTime breakEndAt;    // 휴게 종료
+    private LocalDateTime actualStartAt;
+    private LocalDateTime actualEndAt;
+    private LocalDateTime actualBreakStartAt;
+    private LocalDateTime actualBreakEndAt;
 
     public Long getId() {
         return id;
@@ -67,5 +71,37 @@ public class shift {
 
     public void setBreakEndAt(LocalDateTime breakEndAt) {
         this.breakEndAt = breakEndAt;
+    }
+
+    public LocalDateTime getActualStartAt() {
+        return actualStartAt;
+    }
+
+    public void setActualStartAt(LocalDateTime actualStartAt) {
+        this.actualStartAt = actualStartAt;
+    }
+
+    public LocalDateTime getActualEndAt() {
+        return actualEndAt;
+    }
+
+    public void setActualEndAt(LocalDateTime actualEndAt) {
+        this.actualEndAt = actualEndAt;
+    }
+
+    public LocalDateTime getActualBreakStartAt() {
+        return actualBreakStartAt;
+    }
+
+    public void setActualBreakStartAt(LocalDateTime actualBreakStartAt) {
+        this.actualBreakStartAt = actualBreakStartAt;
+    }
+
+    public LocalDateTime getActualBreakEndAt() {
+        return actualBreakEndAt;
+    }
+
+    public void setActualBreakEndAt(LocalDateTime actualBreakEndAt) {
+        this.actualBreakEndAt = actualBreakEndAt;
     }
 }

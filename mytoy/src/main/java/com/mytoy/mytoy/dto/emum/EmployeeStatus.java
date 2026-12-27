@@ -1,4 +1,4 @@
-package com.mytoy.mytoy.dto.emums;
+package com.mytoy.mytoy.dto.emum;
 
 public enum EmployeeStatus {
 

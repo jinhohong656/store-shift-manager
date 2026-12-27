@@ -24,34 +24,34 @@
 <!--    </insert>-->
 
 
-    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO employee (
-            name,
-            job_id,
-            team_id,
-            overtime_allowed,
-            weekly_hours,
-            hire_date,
-            phone
-        ) VALUES (
-                     #{name},
-                     #{jobId},
-                     #{teamId},
-                     #{overtimeAllowed},
-                     #{weeklyHours},
-                     #{hireDate},
-                     #{phone}
-                 )
-    </insert>
+        <insert id="insertEmployee" useGeneratedKeys="true" keyProperty="id">
+            INSERT INTO employee (
+                name,
+                job_id,
+                team_id,
+                overtime_allowed,
+                weekly_hours,
+                hire_date,
+                phone
+            ) VALUES (
+                         #{name},
+                         #{jobId},
+                         #{teamId},
+                         #{overtimeAllowed},
+                         #{weeklyHours},
+                         #{hireDate},
+                         #{phone}
+                     )
+        </insert>
 
 
-    <insert id="insertWithRank" useGeneratedKeys="true" keyProperty="id">
+<!--    <insert id="insertWithRank" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO
             employee
             (name, job_title)
         VALUES
             (#{name}, #{jobTitle})
-    </insert>
+    </insert>-->
 
 
 </mapper>

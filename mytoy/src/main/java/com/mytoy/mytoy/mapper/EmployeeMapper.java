@@ -10,7 +10,7 @@ public interface EmployeeMapper {
 
     List<Employee> findAll();
 
-    int insert(Employee employee);
+    int insertEmployee(Employee employee);
 
     int insertWithRank(Employee employee);
 }

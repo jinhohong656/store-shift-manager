@@ -7,9 +7,10 @@
     <style>
         :root { --bg:#f6f7f9; --card:#fff; --text:#1d2129; --sub:#6b7280; --line:#e5e7eb; --accent:#2f5bea; --accent-soft:#e8eefd; }
         @media (prefers-color-scheme: dark) {
-            :root { --bg:#14161a; --card:#1d2026; --text:#eceff4; --sub:#9aa3b2; --line:#2c313a; --accent:#6c8cff; --accent-soft:#242c47; }
+            :root { color-scheme:dark; --bg:#14161a; --card:#1d2026; --text:#eceff4; --sub:#9aa3b2; --line:#2c313a; --accent:#6c8cff; --accent-soft:#242c47; }
         }
         * { box-sizing: border-box; }
+        [hidden] { display:none !important; }
         body { margin:0; background:var(--bg); color:var(--text); line-height:1.5;
             font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
         .wrap { max-width:440px; margin:0 auto; padding:32px 16px 48px; }
@@ -18,15 +19,17 @@
         .desc { margin:0 0 24px; color:var(--sub); font-size:14px; }
         .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:16px; }
         .lbl { display:block; font-size:13px; font-weight:600; margin-bottom:8px; }
-        .hint { font-size:12px; color:var(--sub); margin:-4px 0 10px; }
-        input[type=text] { width:100%; padding:12px 14px; font-size:16px; margin-bottom:20px;
+        .field { width:100%; padding:12px 14px; font-size:16px; font-family:inherit; margin-bottom:20px;
             border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--text); }
-        input[type=text]:focus { outline:2px solid var(--accent); border-color:transparent; }
+        .field:focus { outline:2px solid var(--accent); border-color:transparent; }
         .pills { position:relative; display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
         .pills input { position:absolute; opacity:0; pointer-events:none; }
         .pills label { padding:9px 14px; border:1px solid var(--line); border-radius:999px; font-size:14px; cursor:pointer; background:var(--bg); }
         .pills input:checked + label { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:600; }
         .pills input:focus-visible + label { outline:2px solid var(--accent); }
+        .fixed { margin:0 0 20px; font-size:14px; color:var(--sub); }
+        .check { display:flex; align-items:center; gap:10px; margin-bottom:20px; font-size:15px; cursor:pointer; }
+        .check input { width:18px; height:18px; accent-color:var(--accent); }
         button { width:100%; padding:13px; font-size:16px; font-weight:600; border:0; border-radius:10px; background:var(--accent); color:#fff; cursor:pointer; }
         button:disabled { opacity:.6; }
         #msg { min-height:20px; margin-top:12px; font-size:13px; color:var(--sub); text-align:center; }
@@ -41,33 +44,54 @@
 <div class="wrap">
     <a class="back" href="/">← 메인으로</a>
     <h1>직원 추가</h1>
-    <p class="desc">이름과 직급을 고르고 저장하면 바로 목록에 나와요.</p>
+    <p class="desc">저장하면 바로 아래 목록에 나와요.</p>
 
     <form id="f" class="card">
         <label class="lbl" for="name">이름</label>
-        <input type="text" id="name" name="name" placeholder="예: 홍길동" maxlength="50" required autocomplete="off">
+        <input class="field" type="text" id="name" name="name" placeholder="예: 홍길동" maxlength="50" required autocomplete="off">
 
         <span class="lbl">직급</span>
-        <div class="hint">낮은 직급부터 높은 직급 순서예요.</div>
-        <div class="pills">
-            <input type="radio" id="j1" name="jobTitle" value="0" checked>
-            <label for="j1">단기 파트타이머</label>
-            <input type="radio" id="j2" name="jobTitle" value="1">
-            <label for="j2">파트타이머</label>
-            <input type="radio" id="j3" name="jobTitle" value="2">
-            <label for="j3">정직원</label>
-            <input type="radio" id="j4" name="jobTitle" value="3">
-            <label for="j4">VC 슈퍼바이저</label>
-            <input type="radio" id="j5" name="jobTitle" value="4">
-            <label for="j5">VCM</label>
-            <input type="radio" id="j6" name="jobTitle" value="5">
-            <label for="j6">섹션 매니저</label>
-            <input type="radio" id="j7" name="jobTitle" value="6">
-            <label for="j7">스토어 매니저</label>
+        <div class="pills" role="radiogroup" aria-label="직급">
+            <input type="radio" id="j0" name="jobId" value="0" checked>
+            <label for="j0">단기 파트타이머</label>
+            <input type="radio" id="j1" name="jobId" value="1">
+            <label for="j1">파트타이머</label>
+            <input type="radio" id="j2" name="jobId" value="2">
+            <label for="j2">풀타이머</label>
+            <input type="radio" id="j3" name="jobId" value="3">
+            <label for="j3">슈퍼바이저</label>
+            <input type="radio" id="j4" name="jobId" value="4">
+            <label for="j4">매니저</label>
+            <input type="radio" id="j5" name="jobId" value="5">
+            <label for="j5">총괄 매니저</label>
         </div>
 
+        <span class="lbl">주 계약 시간</span>
+        <!-- 파트타이머(0, 1)일 때만 보임 -->
+        <div class="pills" id="partHours" role="radiogroup" aria-label="주 계약 시간">
+            <input type="radio" id="h10" name="weeklyHours" value="10">
+            <label for="h10">10시간</label>
+            <input type="radio" id="h20" name="weeklyHours" value="20" checked>
+            <label for="h20">20시간</label>
+            <input type="radio" id="h30" name="weeklyHours" value="30">
+            <label for="h30">30시간</label>
+        </div>
+        <!-- 풀타이머 이상(2~5)일 때만 보임 -->
+        <p class="fixed" id="fullHours" hidden>주 40시간으로 저장돼요.</p>
+
+        <label class="check">
+            <input type="checkbox" name="overtimeAllowed" value="true">
+            연장 근무 가능
+        </label>
+
+        <label class="lbl" for="hireDate">입사일</label>
+        <input class="field" type="date" id="hireDate" name="hireDate" required>
+
+        <label class="lbl" for="phone">연락처 (선택)</label>
+        <input class="field" type="tel" id="phone" name="phone" placeholder="예: 010-1234-5678" maxlength="20" autocomplete="off">
+
         <button type="submit">저장</button>
-        <div id="msg"></div>
+        <div id="msg" role="status"></div>
     </form>
 
     <div class="card">
@@ -77,45 +101,74 @@
 </div>
 
 <script>
+    const FULL_TIME_JOB_ID = 2;     // 이 번호부터 풀타임
+    const FULL_TIME_HOURS = 40;
+
     const form = document.getElementById('f');
     const list = document.getElementById('list');
     const msg = document.getElementById('msg');
     const btn = form.querySelector('button');
+    const partHours = document.getElementById('partHours');
+    const fullHours = document.getElementById('fullHours');
+
+    function isFullTime() {
+        return Number(form.elements.jobId.value) >= FULL_TIME_JOB_ID;
+    }
+
+    // 직급에 따라 시간 버튼을 보이거나 숨긴다
+    function updateHours() {
+        partHours.hidden = isFullTime();
+        fullHours.hidden = !isFullTime();
+    }
+
+    // 입사일 기본값: 오늘
+    function setToday() {
+        const d = new Date();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        form.elements.hireDate.value = d.getFullYear() + '-' + mm + '-' + dd;
+    }
 
     async function load() {
         try {
             const res = await fetch('/get-employees');
-            const names = await res.json();
+            if (!res.ok) throw new Error(res.status);
+            const employees = await res.json();
             list.replaceChildren();
-            if (!names.length) {
+            if (!employees.length) {
                 const li = document.createElement('li');
                 li.className = 'empty';
                 li.textContent = '아직 등록된 직원이 없어요.';
                 list.append(li);
                 return;
             }
-            names.forEach(n => {
+            employees.forEach(e => {
                 const li = document.createElement('li');
-                li.textContent = n;
+                // 이름만 오든 Employee 객체로 오든 이름을 보여 준다
+                li.textContent = typeof e === 'string' ? e : e.name;
                 list.append(li);
             });
-        } catch (e) {
+        } catch (err) {
             msg.textContent = '목록을 불러오지 못했어요.';
         }
     }
+
+    form.addEventListener('change', updateHours);
 
     form.addEventListener('submit', async e => {
         e.preventDefault();
         btn.disabled = true;
         msg.textContent = '';
         try {
-            const res = await fetch('/employees', {
-                method: 'POST',
-                body: new URLSearchParams(new FormData(form))
-            });
+            const body = new URLSearchParams(new FormData(form));
+            if (isFullTime()) body.set('weeklyHours', FULL_TIME_HOURS);
+
+            const res = await fetch('/employees', { method: 'POST', body });
             if (!res.ok) throw new Error(res.status);
             msg.textContent = '저장했어요.';
             form.reset();
+            setToday();
+            updateHours();
             await load();
             document.getElementById('name').focus();
         } catch (err) {
@@ -125,6 +178,8 @@
         }
     });
 
+    setToday();
+    updateHours();
     load();
 </script>
 </body>

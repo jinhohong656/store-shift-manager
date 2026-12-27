@@ -10,4 +10,6 @@ public class MytoyApplication {
 		SpringApplication.run(MytoyApplication.class, args);
 	}
 
+	//http://localhost:8080/
+
 }

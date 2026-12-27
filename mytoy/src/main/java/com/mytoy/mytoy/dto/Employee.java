@@ -1,6 +1,10 @@
 package com.mytoy.mytoy.dto;
 
-public class Employee {
+import com.mytoy.mytoy.dto.emum.EmployeeStatus;
+
+import java.time.LocalDate;
+
+public class    Employee {
 
     private Long id;                    // 근무자 고유 id
     private String name;                // 이름
@@ -8,6 +12,7 @@ public class Employee {
     private Integer teamId;             // 소속 팀
     private boolean overtimeAllowed;    // 연장 가능 여부
     private Integer weeklyHours;        // 주 계약 시간 (10, 20, 30, 40)
+    private LocalDate hireDate;
     private EmployeeStatus status;      // 재직 상태
     private String phone;               // 연락처
 
@@ -58,6 +63,14 @@ public class Employee {
 
     public void setWeeklyHours(Integer weeklyHours) {
         this.weeklyHours = weeklyHours;
+    }
+
+    public LocalDate getHireDate() {
+        return hireDate;
+    }
+
+    public void setHireDate(LocalDate hireDate) {
+        this.hireDate = hireDate;
     }
 
     public EmployeeStatus getStatus() {

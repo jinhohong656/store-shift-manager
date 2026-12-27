@@ -3,10 +3,7 @@ package com.mytoy.mytoy.controller;
 import com.mytoy.mytoy.dto.Employee;
 import com.mytoy.mytoy.mapper.EmployeeMapper;
 import com.mytoy.mytoy.service.EmployeeService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -29,9 +26,9 @@ public class EmployeeTestController {
 //        return employeeService.addEmployee(name);
 //    }
 
-    @PostMapping("/add-employees")
-    public Employee addEmployee(@RequestParam String name, @RequestParam String jobTitleId, @RequestParam String jobPartId) {
-        return employeeService.addEmployee(name, jobTitleId, jobPartId);
+    @PostMapping("/employees")
+    public Employee addEmployee(@ModelAttribute Employee employee) {
+        return employeeService.addEmployee(employee);
     }
 
 }
