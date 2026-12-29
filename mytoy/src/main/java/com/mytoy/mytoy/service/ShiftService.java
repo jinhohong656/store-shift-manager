@@ -40,9 +40,17 @@ public class ShiftService {
             throw new IllegalArgumentException("재직 중인 직원이 아닙니다.");
         }
 
+        // 2. 겹치는 근무 확인(동일한 날짜에 중복 근무인지)
+        if (shiftMapper.countOverlap(employee.getId(), shift.getStartAt(), shift.getEndAt()) > 0) {
+            throw new IllegalStateException("이미 같은 시간에 근무가 있습니다.");
+        }
+
+        // 3. 그 근무가 속한 주의 합계 분
         LocalDateTime from = shift.getStartAt().toLocalDate().with(TemporalAdjusters.previous(WEEK_START)).atStartOfDay();
         int total = shiftMapper.sumMinutes(employee.getId(), from, from.plusWeeks(1)) + newMinutes;
 
+
+        //4. 연장 가능할경우 법적 52시간 아닐경우 계약할때 최대 시간
         int limitHours = employee.isOvertimeAllowed() ? MAX_WEEKLY_HOURS : employee.getWeeklyHours();
         if (total > limitHours * 60) {
             throw new IllegalStateException("주 " + limitHours + "시간을 초과합니다.");

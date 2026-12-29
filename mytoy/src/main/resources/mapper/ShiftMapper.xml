@@ -37,4 +37,12 @@
     </select>
 
 
+    <select id="countOverlap" resultType="int">
+        SELECT COUNT(*)
+        FROM shift
+        WHERE employee_id = #{employeeId}
+        AND start_at &lt; #{endAt}
+        AND end_at &gt; #{startAt}
+    </select>
+
 </mapper>

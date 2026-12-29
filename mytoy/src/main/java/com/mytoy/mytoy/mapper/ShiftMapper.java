@@ -15,4 +15,8 @@ public interface ShiftMapper {
     int sumMinutes(@Param("employeeId") Long employeeId,
                    @Param("from") LocalDateTime from,
                    @Param("to") LocalDateTime to);
+
+    int countOverlap(@Param("employeeId") Long employeeId,
+                     @Param("startAt") LocalDateTime startAt,
+                     @Param("endAt") LocalDateTime endAt);
 }
