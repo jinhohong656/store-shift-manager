@@ -9,7 +9,11 @@ import com.mytoy.mytoy.mapper.ShiftMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.DayOfWeek;
+import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.temporal.TemporalAdjuster;
+import java.time.temporal.TemporalAdjusters;
 
 @Service
 public class ShiftService {
@@ -18,6 +22,7 @@ public class ShiftService {
 
     private final ShiftMapper shiftMapper;
     private final EmployeeMapper employeeMapper;
+    private static final DayOfWeek WEEK_START = DayOfWeek.SUNDAY;
 
     public ShiftService(ShiftMapper shiftMapper, EmployeeMapper employeeMapper) {
         this.shiftMapper = shiftMapper;
@@ -27,14 +32,25 @@ public class ShiftService {
     @Transactional
     public Shift addShift(Shift shift){
 
+        int newMinutes = this.workMinutes(shift);
 
+        //직원 잠금(동기)
         Employee employee = employeeMapper.findByIdForUpdate(shift.getEmployeeId());
         if (employee == null || employee.getStatus() != EmployeeStatus.ACTIVE) {
             throw new IllegalArgumentException("재직 중인 직원이 아닙니다.");
         }
 
+        LocalDateTime from = shift.getStartAt().toLocalDate().with(TemporalAdjusters.previous(WEEK_START)).atStartOfDay();
+        int total = shiftMapper.sumMinutes(employee.getId(), from, from.plusWeeks(1)) + newMinutes;
 
-        return null;
+        int limitHours = employee.isOvertimeAllowed() ? MAX_WEEKLY_HOURS : employee.getWeeklyHours();
+        if (total > limitHours * 60) {
+            throw new IllegalStateException("주 " + limitHours + "시간을 초과합니다.");
+        }
+
+        shiftMapper.insert(shift);
+
+        return shift;
     }
 
     private int workMinutes(Shift s){
@@ -45,6 +61,19 @@ public class ShiftService {
                 || !s.getEndAt().isAfter(s.getStartAt())){
             throw  new IllegalArgumentException("근무시간이 정확하지 않습니다.");
         }
-        return 0;
+
+        long minutes = Duration.between(s.getStartAt(), s.getEndAt()).toMinutes();
+        LocalDateTime bs = s.getBreakStartAt();
+        LocalDateTime be = s.getBreakEndAt();
+        if (bs == null && be == null) { //휴계시간이 없을경우 둘다 없을 경우
+            return (int)minutes;
+        }
+
+        if (bs == null || be == null || !be.isAfter(bs)//둘다 없는건
+                || bs.isBefore(s.getStartAt()) || be.isAfter(s.getEndAt())) {
+            throw new IllegalArgumentException("휴게 시간이 올바르지 않습니다.");
+        }
+
+        return (int)(minutes - Duration.between(bs, be).toMinutes());
     }
 }
