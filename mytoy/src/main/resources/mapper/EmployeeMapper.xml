@@ -9,8 +9,8 @@
         SELECT
             id,
             name,
-            job_title_id,
-            job_part
+            job_id,
+            team_id
         FROM
             employee
     </select>

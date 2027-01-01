@@ -131,7 +131,7 @@
 
     async function load() {
         try {
-            const res = await fetch('/get-employees');
+            const res = await fetch('/employees');
             if (!res.ok) throw new Error(res.status);
             const employees = await res.json();
             list.replaceChildren();
