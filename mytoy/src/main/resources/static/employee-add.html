@@ -66,6 +66,10 @@
             <label for="j5">총괄 매니저</label>
         </div>
 
+        <span class="lbl">소속 팀</span>
+        <!-- 버튼은 loadTeams()가 채운다 -->
+        <div class="pills" id="teams" role="radiogroup" aria-label="소속 팀"></div>
+
         <span class="lbl">주 계약 시간</span>
         <!-- 파트타이머(0, 1)일 때만 보임 -->
         <div class="pills" id="partHours" role="radiogroup" aria-label="주 계약 시간">
@@ -153,6 +157,31 @@
         }
     }
 
+    // 팀 목록을 받아 버튼으로 만든다
+    async function loadTeams() {
+        try {
+            const res = await fetch('/teams');
+            if (!res.ok) throw new Error(res.status);
+            const teams = await res.json();
+            const box = document.getElementById('teams');
+            teams.forEach(team => {
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.id = 't' + team.id;
+                input.name = 'teamId';
+                input.value = team.id;
+                input.required = true;
+
+                const label = document.createElement('label');
+                label.htmlFor = input.id;
+                label.textContent = team.name;
+                box.append(input, label);
+            });
+        } catch (err) {
+            msg.textContent = '팀 목록을 불러오지 못했어요.';
+        }
+    }
+
     form.addEventListener('change', updateHours);
 
     form.addEventListener('submit', async e => {
@@ -181,6 +210,7 @@
     setToday();
     updateHours();
     load();
+    loadTeams();
 </script>
 </body>
 </html>
