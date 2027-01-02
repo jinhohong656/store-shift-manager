@@ -3,11 +3,13 @@ package com.mytoy.mytoy.service;
 
 import com.mytoy.mytoy.dto.CoverRequest;
 import com.mytoy.mytoy.dto.Shift;
+import com.mytoy.mytoy.dto.emum.CoverRequestStatus;
 import com.mytoy.mytoy.mapper.CoverRequestMapper;
 import com.mytoy.mytoy.mapper.ShiftMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 
 @Service
@@ -30,7 +32,7 @@ public class CoverRequestService {
         }
 
         if (!shift.getEmployeeId().equals(coverRequest.getRequesterId())){
-            throw new IllegalArgumentException("본인 근무가 아닙니다.");
+            throw new IllegalStateException("본인 근무가 아닙니다.");
         }
 
         /*
@@ -43,7 +45,21 @@ public class CoverRequestService {
             throw new IllegalStateException("이미 시작된 근무입니다.");
         }
 
+        if (coverRequestMapper.countOpenByShiftId(coverRequest.getShiftId()) > 0){
+            throw new IllegalStateException("이미 모집중인 근무입니다.");
+        }
+        /*
+        if (coverRequest.getStatus() == CoverRequestStatus.OPEN){
+            throw new IllegalStateException("이미 모집중인 근무입니다.");
+        }
+        */
+        coverRequest.setStatus(CoverRequestStatus.OPEN); // 완료 후 status 값 OPEN으로 업데이트
 
-        return null;
+        coverRequestMapper.insert(coverRequest); //예외가 없을 경우 insert
+
+
+
+
+        return coverRequest;
     }
 }

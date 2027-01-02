@@ -31,7 +31,7 @@ public class EmployeeService {
 //    }
 
     public Employee addEmployee(Employee employee) {
-        employeeMapper.insertEmployee(employee);
+        employeeMapper.insert(employee);
         return employee;
     }
 }

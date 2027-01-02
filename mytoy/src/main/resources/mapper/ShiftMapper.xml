@@ -64,7 +64,7 @@
         FROM
             shift
         WHERE
-            id = #{id}
+            id = #{shiftId}
         FOR UPDATE
 
     </select>

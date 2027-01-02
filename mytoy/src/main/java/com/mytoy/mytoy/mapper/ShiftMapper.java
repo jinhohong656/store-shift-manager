@@ -20,5 +20,5 @@ public interface ShiftMapper {
                      @Param("startAt") LocalDateTime startAt,
                      @Param("endAt") LocalDateTime endAt);
 
-    Shift findByIdForUpdate(@Param("id") Long shiftId);
+    Shift findByIdForUpdate(@Param("shiftId") Long shiftId);
 }

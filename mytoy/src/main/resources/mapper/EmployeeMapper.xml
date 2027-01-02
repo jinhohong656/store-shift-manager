@@ -24,7 +24,7 @@
 <!--    </insert>-->
 
 
-        <insert id="insertEmployee" useGeneratedKeys="true" keyProperty="id">
+        <insert id="insert" useGeneratedKeys="true" keyProperty="id">
             INSERT INTO
                 employee (
                 name,

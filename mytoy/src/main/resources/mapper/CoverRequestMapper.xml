@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mytoy.mytoy.mapper.CoverRequestMapper">
+
+    <select id="countOpenByShiftId" resultType="int">
+        SELECT
+            COUNT(*)
+        FROM
+            cover_request
+        WHERE
+            shift_id = #{shiftId}
+          AND
+            STATUS = 'OPEN'
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO
+            cover_request (
+            shift_id,
+            requester_id,
+            status
+
+        ) VALUES (
+                     #{shiftId},
+                     #{requesterId},
+                     #{status}
+                 )
+    </insert>
+
+</mapper>

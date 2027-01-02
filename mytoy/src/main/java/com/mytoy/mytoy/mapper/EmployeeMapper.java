@@ -11,7 +11,7 @@ public interface EmployeeMapper {
 
     List<Employee> findAll();
 
-    int insertEmployee(Employee employee);
+    int insert(Employee employee);
 
     //int insertWithRank(Employee employee);
 
