@@ -5,9 +5,13 @@
 <mapper namespace="com.mytoy.mytoy.mapper.ZoneMapper">
 
     <select id="findAll" resultType="com.mytoy.mytoy.dto.Zone">
-        SELECT id, name
-        FROM zone
-        ORDER BY id
+        SELECT
+            id,
+            name
+        FROM
+            zone
+        ORDER BY
+            id
     </select>
 
 </mapper>

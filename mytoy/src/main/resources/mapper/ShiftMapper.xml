@@ -5,44 +5,68 @@
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO shift (
-        employee_id,
-        zone_id,
-        start_at,
-        end_at,
-        break_start_at,
-        break_end_at
+            employee_id,
+            zone_id,
+            start_at,
+            end_at,
+            break_start_at,
+            break_end_at
         ) VALUES (
-        #{employeeId},
-        #{zoneId},
-        #{startAt},
-        #{endAt},
-        #{breakStartAt},
-        #{breakEndAt}
+            #{employeeId},
+            #{zoneId},
+            #{startAt},
+            #{endAt},
+            #{breakStartAt},
+            #{breakEndAt}
         )
     </insert>
 
     <select id="sumMinutes" resultType="int">
-        SELECT COALESCE(SUM(
-        TIMESTAMPDIFF(MINUTE,
-        COALESCE(actual_start_at, start_at),
-        COALESCE(actual_end_at, end_at))
-        - COALESCE(TIMESTAMPDIFF(MINUTE,
-        COALESCE(actual_break_start_at, break_start_at),
-        COALESCE(actual_break_end_at, break_end_at)), 0)
-        ), 0)
-        FROM shift
-        WHERE employee_id = #{employeeId}
-        AND start_at &gt;= #{from}
-        AND start_at &lt; #{to}
+        SELECT
+            COALESCE(SUM(
+            TIMESTAMPDIFF(MINUTE,
+            COALESCE(actual_start_at, start_at),
+            COALESCE(actual_end_at, end_at))
+            - COALESCE(TIMESTAMPDIFF(MINUTE,
+            COALESCE(actual_break_start_at, break_start_at),
+            COALESCE(actual_break_end_at, break_end_at)), 0)
+            ), 0)
+        FROM
+            shift
+        WHERE
+            employee_id = #{employeeId}
+        AND
+          start_at &gt;= #{from}
+        AND
+           start_at &lt; #{to}
     </select>
 
 
     <select id="countOverlap" resultType="int">
-        SELECT COUNT(*)
-        FROM shift
-        WHERE employee_id = #{employeeId}
-        AND start_at &lt; #{endAt}
-        AND end_at &gt; #{startAt}
+        SELECT
+            COUNT(*)
+        FROM
+            shift
+        WHERE
+            employee_id = #{employeeId}
+        AND
+            start_at &lt; #{endAt}
+        AND
+            end_at &gt; #{startAt}
+    </select>
+
+    <select id="findByIdForUpdate" resultType="com.mytoy.mytoy.dto.Shift">
+        SELECT
+            id,
+            employee_id,
+            zone_id,
+            start_at
+        FROM
+            shift
+        WHERE
+            id = #{id}
+        FOR UPDATE
+
     </select>
 
 </mapper>

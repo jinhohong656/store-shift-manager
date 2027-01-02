@@ -19,4 +19,6 @@ public interface ShiftMapper {
     int countOverlap(@Param("employeeId") Long employeeId,
                      @Param("startAt") LocalDateTime startAt,
                      @Param("endAt") LocalDateTime endAt);
+
+    Shift findByIdForUpdate(@Param("id") Long shiftId);
 }

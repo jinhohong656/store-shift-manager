@@ -5,9 +5,13 @@
 <mapper namespace="com.mytoy.mytoy.mapper.TeamMapper">
 
     <select id="findAll" resultType="com.mytoy.mytoy.dto.Team">
-        SELECT id, name
-        FROM team
-        ORDER BY id
+        SELECT
+            id,
+            name
+        FROM
+            team
+        ORDER BY
+            id
     </select>
 
 </mapper>
